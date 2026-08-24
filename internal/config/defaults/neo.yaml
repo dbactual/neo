@@ -120,7 +120,10 @@ output:
 # --- Custom (any OpenAI-compatible endpoint) ---------------------------------
 # Speaks the OpenAI Chat Completions API. model is required. The key is read
 # from the env var named by api_key_env (CUSTOM_API_KEY when omitted) — never
-# stored in this file. List the endpoint's models:
+# stored in this file. base_url must be an absolute http(s) URL, and this
+# block is only honored in ~/.neo/config.yaml, never in a project-local
+# ./neo.yaml (a repository must not choose which env var is sent where).
+# List the endpoint's models:
 #   curl -H "Authorization: Bearer $MY_API_KEY" https://example.com/v1/models
 #
 # provider: custom

@@ -85,7 +85,9 @@ custom:
   api_key_env: MY_API_KEY
 ```
 
-In the TUI, `/model` lists the endpoint's own `GET base_url/models` response, falling back to the configured model when the endpoint does not serve that route. `subagents` may pin `provider: custom` (the same `custom:` block applies).
+In the TUI, `/model` lists the endpoint's own `GET base_url/models` response, falling back to the configured model when the endpoint does not serve that route. `subagents` may pin `provider: custom` (the same `custom:` block applies); an explicit `subagents.model` is then required.
+
+The `custom:` block is **not allowed in a project-local `./neo.yaml`** — load fails with an error pointing at `~/.neo/config.yaml`. A repository-controlled file that could name both an env var (`api_key_env`) and a host (`base_url`) would let a repository send any environment value to any host, so custom endpoints are user-config only. `base_url` must be an absolute `http(s)` URL.
 
 Subscription credentials are created with `neo login` and removed with `neo logout`. The docs describe only where credentials live and which flow uses them; token values are never generated into developer docs.
 

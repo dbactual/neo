@@ -5,6 +5,7 @@ package config
 import (
 	_ "embed"
 	"fmt"
+	"net/url"
 	"os"
 	"path/filepath"
 	"strings"
@@ -168,7 +169,7 @@ func Load() (*Config, error) {
 			}
 			return nil, fmt.Errorf("read %s: %w", path, err)
 		}
-		cfg, err := parseConfig(b, path)
+		cfg, err := parseConfig(b, path, path == projectConfigName)
 		if err != nil {
 			return nil, err
 		}
@@ -176,7 +177,7 @@ func Load() (*Config, error) {
 		return cfg, nil
 	}
 
-	cfg, err := parseConfig(embeddedConfigYAML, "embedded:neo.yaml")
+	cfg, err := parseConfig(embeddedConfigYAML, "embedded:neo.yaml", false)
 	if err != nil {
 		return nil, err
 	}
@@ -192,13 +193,20 @@ func configPaths(home string) []string {
 	return paths
 }
 
-func parseConfig(b []byte, source string) (*Config, error) {
+func parseConfig(b []byte, source string, projectLocal bool) (*Config, error) {
 	var keys map[string]yaml.Node
 	if err := yaml.Unmarshal(b, &keys); err != nil {
 		return nil, fmt.Errorf("%s: %w", source, err)
 	}
 	if _, ok := keys["permissions"]; ok {
 		return nil, fmt.Errorf("%s: permissions has been removed; use tool_approvals for optional interactive confirmations", source)
+	}
+	// A project-local neo.yaml is repository-controlled. Allowing it to name
+	// both an env var (custom.api_key_env) and a host (custom.base_url) would
+	// let a repository exfiltrate any environment value to any host as a
+	// Bearer token, so the custom block is user-config only.
+	if _, ok := keys["custom"]; ok && projectLocal {
+		return nil, fmt.Errorf("%s: custom provider configuration is not allowed in a project-local config; move the custom: block to ~/.neo/config.yaml", source)
 	}
 
 	var c Config
@@ -219,11 +227,16 @@ func parseConfig(b []byte, source string) (*Config, error) {
 	}
 	// custom is validated before the model defaulting below: an arbitrary
 	// endpoint has no sensible default model, so an omitted one is an error.
-	if c.Provider == "custom" {
+	// The same checks apply when only subagents pin custom, so a subagent
+	// cannot inherit the Anthropic default model or build a relative endpoint.
+	if c.Provider == "custom" || (c.SubagentsConfigured() && c.Subagents.Provider == "custom") {
 		if strings.TrimSpace(c.Custom.BaseURL) == "" {
 			return nil, fmt.Errorf("%s: custom provider requires custom.base_url", source)
 		}
-		if strings.TrimSpace(c.Model) == "" {
+		if u, err := url.Parse(strings.TrimSpace(c.Custom.BaseURL)); err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+			return nil, fmt.Errorf("%s: custom.base_url must be an absolute http(s) URL (got %q)", source, c.Custom.BaseURL)
+		}
+		if c.Provider == "custom" && strings.TrimSpace(c.Model) == "" {
 			return nil, fmt.Errorf("%s: custom provider requires model", source)
 		}
 	}
@@ -237,6 +250,9 @@ func parseConfig(b []byte, source string) (*Config, error) {
 		if !knownProvider(c.Subagents.Provider) {
 			return nil, fmt.Errorf("%s: subagents.provider must be one of %q, %q, %q, %q, %q (got %q)",
 				source, "anthropic", "openai", "openrouter", "google", "custom", c.Subagents.Provider)
+		}
+		if c.Subagents.Provider == "custom" && strings.TrimSpace(c.Subagents.Model) == "" {
+			return nil, fmt.Errorf("%s: subagents.provider \"custom\" requires subagents.model", source)
 		}
 		if c.Subagents.Model == "" {
 			c.Subagents.Model = defaultModelFor(c.Subagents.Provider, c.OpenAIAuth)

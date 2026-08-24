@@ -1,0 +1,19 @@
+{"kind":"clarify_done","spec":"/Users/db/src/worktrees/orc-cli/db/nib/.orc/spec-000.md","ts":"2026-08-24T20:30:10.428686Z"}
+{"attempts":0,"effect":"spawn_build_child","entrypoint":"orc","event":"arm","kind":"machine","mode":"child","revision":0,"stage":"building","ts":"2026-08-24T20:30:10.431819Z"}
+{"kind":"child_spawn","log":"/Users/db/src/worktrees/orc-cli/db/nib/.orc/rev-000/child-build.ndjson","revision":0,"stage":"build","ts":"2026-08-24T20:30:10.459541Z"}
+{"aborted":true,"elapsedMs":328730,"kind":"child_exit","model":"glm-5.3","ok":false,"revision":0,"stage":"build","ts":"2026-08-24T20:35:39.189874Z"}
+{"attempts":0,"effect":"spawn_build_child","entrypoint":"orc","event":"arm","kind":"machine","mode":"child","revision":0,"stage":"building","ts":"2026-08-24T20:36:56.499385Z"}
+{"kind":"child_spawn","log":"/Users/db/src/neo/.orc/rev-000/child-build.ndjson","revision":0,"stage":"build","ts":"2026-08-24T20:36:56.516526Z"}
+{"elapsedMs":507153,"kind":"child_exit","model":"glm-5.3","ok":true,"revision":0,"stage":"build","ts":"2026-08-24T20:45:23.670169Z"}
+{"attempts":0,"effect":"spawn_review_child","event":"build_accepted","kind":"machine","revision":0,"stage":"reviewing","ts":"2026-08-24T20:45:23.697571Z"}
+{"kind":"child_spawn","log":"/Users/db/src/neo/.orc/rev-000/child-review.ndjson","revision":0,"stage":"review","ts":"2026-08-24T20:45:23.702582Z"}
+{"elapsedMs":18953,"kind":"child_exit","model":"glm-5-turbo","ok":true,"revision":0,"stage":"review","ts":"2026-08-24T20:45:42.656769Z"}
+{"attempts":0,"effect":"none","event":"pr_started","kind":"machine","revision":0,"stage":"pr","ts":"2026-08-24T20:45:42.65704Z"}
+{"attempts":1,"effect":"spawn_pr_child","event":"stage_failed","kind":"machine","revision":0,"stage":"pr","ts":"2026-08-24T20:45:43.274951Z"}
+{"attempts":2,"effect":"notify_halt","event":"stage_failed","halt":"PR_CHILD_FAILED","haltDetail":"push failed: ERROR: Permission to owainlewis/neo.git denied to dbactual.\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.","kind":"machine","revision":0,"stage":"halted","ts":"2026-08-24T20:46:46.171073Z"}
+{"kind":"child_spawn","log":"/Users/db/src/neo/.orc/rev-000/child-pr.ndjson","revision":0,"stage":"pr","ts":"2026-08-24T20:48:43.766049Z"}
+{"elapsedMs":211316,"kind":"child_exit","model":"glm-5-turbo","ok":true,"revision":0,"stage":"pr","ts":"2026-08-24T20:52:15.084966Z"}
+{"attempts":2,"effect":"none","event":"stage_failed","halt":"PR_CHILD_FAILED","haltDetail":"push failed: ERROR: Permission to owainlewis/neo.git denied to dbactual.\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.","kind":"machine","revision":0,"stage":"halted","ts":"2026-08-24T20:52:15.085626Z"}
+{"kind":"child_spawn","log":"/Users/db/src/neo/.orc/rev-000/child-pr.ndjson","revision":0,"stage":"pr","ts":"2026-08-24T20:52:31.908996Z"}
+{"elapsedMs":43238,"kind":"child_exit","model":"glm-5-turbo","ok":true,"revision":0,"stage":"pr","ts":"2026-08-24T20:53:15.148229Z"}
+{"attempts":2,"effect":"none","event":"ci_verdict","halt":"PR_CHILD_FAILED","haltDetail":"push failed: ERROR: Permission to owainlewis/neo.git denied to dbactual.\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.","kind":"machine","revision":0,"stage":"halted","ts":"2026-08-24T20:54:03.372886Z"}

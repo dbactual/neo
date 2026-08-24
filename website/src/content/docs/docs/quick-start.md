@@ -90,6 +90,10 @@ custom:
   api_key_env: MY_API_KEY
 ```
 
+The `custom:` block must live in `~/.neo/config.yaml` — it is rejected in a project-local
+`./neo.yaml`, since a repository-controlled file must not choose which environment variable is
+sent to which host. `base_url` must be an absolute `http(s)` URL.
+
 Neo reads the first config file it finds in this order:
 
 1. `./neo.yaml`

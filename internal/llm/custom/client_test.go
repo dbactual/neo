@@ -52,6 +52,16 @@ func TestNewJoinsChatCompletionsEndpoint(t *testing.T) {
 	}
 }
 
+func TestNewRejectsRelativeBaseURL(t *testing.T) {
+	t.Setenv("CUSTOM_API_KEY", "secret")
+	for _, base := range []string{"", "example.com/v1", "/v1", "ftp://example.com/v1"} {
+		_, err := New(base, "", "some-model")
+		if err == nil || !strings.Contains(err.Error(), "absolute http(s) base URL") {
+			t.Fatalf("base %q: error = %v, want absolute URL error", base, err)
+		}
+	}
+}
+
 func TestModelsFetchesAuthenticatesAndSorts(t *testing.T) {
 	t.Setenv("MY_ENDPOINT_KEY", "secret")
 	var gotAuth string

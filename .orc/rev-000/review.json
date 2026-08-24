@@ -1,0 +1,7 @@
+{
+  "verdict": "approved",
+  "findings": [],
+  "summary": "The diff between the base and head commits is empty (same commit SHA). There are no changes to review.",
+  "base": "f180e3dc5773cdf97c6d9abeb2de76641357f98a",
+  "commit": "f180e3dc5773cdf97c6d9abeb2de76641357f98a"
+}

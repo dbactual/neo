@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"net/url"
 	"os"
 	"sort"
 	"strings"
@@ -32,6 +33,11 @@ func New(baseURL, apiKeyEnv, defaultModel string) (*chatcompletions.Client, erro
 	key := os.Getenv(apiKeyEnv)
 	if key == "" {
 		return nil, fmt.Errorf("%s is not set", apiKeyEnv)
+	}
+	// Config loading validates this too; guard here so programmatic callers
+	// cannot construct an unusable relative endpoint.
+	if u, err := url.Parse(strings.TrimSpace(baseURL)); err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+		return nil, fmt.Errorf("custom provider requires an absolute http(s) base URL (got %q)", baseURL)
 	}
 	return &chatcompletions.Client{
 		ProviderName: ProviderName,
