@@ -1,0 +1,16 @@
+{
+  "processed": {},
+  "machine": {
+    "stage": "halted",
+    "revision": 0,
+    "mode": "child",
+    "entrypoint": "orc",
+    "attempts": 2,
+    "halt": {
+      "code": "PR_CHILD_FAILED",
+      "detail": "push failed: ERROR: Permission to owainlewis/neo.git denied to dbactual.\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights\nand the repository exists.",
+      "at": "2026-08-24T20:46:46.17107Z"
+    },
+    "updatedAt": "2026-08-24T20:54:03.372885Z"
+  }
+}

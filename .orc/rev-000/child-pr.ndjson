@@ -1,0 +1,33 @@
+{"type":"turn_start"}
+{"type":"turn_end","model":"glm-5-turbo","elapsed_ms":2447,"usage":{"input_tokens":2497,"output_tokens":37,"cached_tokens":2304,"totalTokens":2534}}
+{"type":"tool_use","name":"read","arguments":"{\"path\":\"docs/developer/index.md\"}"}
+{"type":"turn_start"}
+{"type":"turn_end","model":"glm-5-turbo","elapsed_ms":1979,"usage":{"input_tokens":2718,"output_tokens":36,"cached_tokens":2304,"totalTokens":2754}}
+{"type":"tool_use","name":"bash","arguments":"{\"command\":\"git log --oneline $(git merge-base HEAD main)...HEAD 2>/dev/null || git log --oneline -10\"}"}
+{"type":"turn_start"}
+{"type":"turn_end","model":"glm-5-turbo","elapsed_ms":1807,"usage":{"input_tokens":2760,"output_tokens":28,"cached_tokens":2688,"totalTokens":2788}}
+{"type":"tool_use","name":"bash","arguments":"{\"command\":\"cd ~/src/neo && git log --all --oneline -20\"}"}
+{"type":"turn_start"}
+{"type":"turn_end","model":"glm-5-turbo","elapsed_ms":4995,"usage":{"input_tokens":3118,"output_tokens":165,"cached_tokens":3072,"totalTokens":3283}}
+{"type":"tool_use","name":"bash","arguments":"{\"command\":\"cd ~/src/neo && cat .git/HEAD && echo '---' && git rev-parse --abbrev-ref HEAD 2>/dev/null; echo '---' && ls .orc/ 2>/dev/null || echo 'no .orc dir'\"}"}
+{"type":"turn_start"}
+{"type":"turn_end","model":"glm-5-turbo","elapsed_ms":3668,"usage":{"input_tokens":3230,"output_tokens":55,"cached_tokens":3072,"totalTokens":3285}}
+{"type":"tool_use","name":"bash","arguments":"{\"command\":\"cd ~/src/neo && git log --oneline main..HEAD 2>/dev/null || git log --oneline origin/main..HEAD 2>/dev/null || echo 'no main or origin/main'\"}"}
+{"type":"turn_start"}
+{"type":"turn_end","model":"glm-5-turbo","elapsed_ms":3357,"usage":{"input_tokens":3289,"output_tokens":75,"cached_tokens":3200,"totalTokens":3364}}
+{"type":"tool_use","name":"bash","arguments":"{\"command\":\"cd ~/src/neo && git branch -a | head -20 && echo '---' && git log --oneline -5 HEAD && echo '---' && git merge-base HEAD origin/main 2>/dev/null || git merge-base HEAD main 2>/dev/null || echo 'no merge base'\"}"}
+{"type":"turn_start"}
+{"type":"turn_end","model":"glm-5-turbo","elapsed_ms":4708,"usage":{"input_tokens":3747,"output_tokens":101,"cached_tokens":3072,"totalTokens":3848}}
+{"type":"tool_use","name":"bash","arguments":"{\"command\":\"cd ~/src/neo && git diff 51cbf4b...HEAD --stat && echo '===FULL DIFF===' && git diff 51cbf4b...HEAD\"}"}
+{"type":"turn_start"}
+{"type":"turn_end","model":"glm-5-turbo","elapsed_ms":4524,"usage":{"input_tokens":13293,"output_tokens":25,"cached_tokens":3584,"totalTokens":13318}}
+{"type":"tool_use","name":"write","arguments":"{\"path\":\".orc/rev-000/pr-text.json\",\"content\":\"{\"}"}
+{"type":"turn_start"}
+{"type":"turn_end","model":"glm-5-turbo","elapsed_ms":9419,"usage":{"input_tokens":13813,"output_tokens":491,"cached_tokens":13056,"totalTokens":14304}}
+{"type":"tool_use","name":"write","arguments":"{\"path\":\".orc/rev-000/pr-text.json\",\"content\":\"{\\n  \\\"title\\\": \\\"Add custom provider for OpenAI-compatible endpoints\\\",\\n  \\\"body\\\": \\\"Adds a `custom` provider that targets any OpenAI-compatible Chat Completions endpoint, following the existing `openrouter` wrapper pattern over `internal/llm/chatcompletions`.\\\\n\\\\n## Motivation\\\\n\\\\nThe existing `openai` provider is hardcoded to the Responses API at `api.openai.com`, which alternative gateways (e.g. z.ai, Azure OpenAI, vLLM) don't speak. There was no way to point neo at an arbitrary Chat Completions endpoint without forking the `openrouter` provider or adding ad-hoc auth handling.\\\\n\\\\n## Approach\\\\n\\\\n- **New `internal/llm/custom` package** \u2014 `New(baseURL, apiKeyEnv, model)` returns a `*chatcompletions.Client` configured against the user's endpoint. `Models(...)` fetches the catalogue from `GET base_url/models` (with auth, sorted by id, blank-id entries dropped) for the `/model` picker.\\\\n- **Config** \u2014 `custom.base_url` (required) and `custom.api_key_env` (default `CUSTOM_API_KEY`, overridable so users point at whichever env var already holds their key). `model` is required since an arbitrary endpoint has no sensible default. Both `custom.base_url` and `model` missing produce specific validation errors.\\\\n- **Wiring** \u2014 `cmd/neo/provider.go` routes `\\\\\\\"custom\\\\\\\"` through the new package; credential presence check, model picker population (5 s timeout, falls back to configured model on failure), and `neo doctor` all support the new provider.\\\\n- **Docs** \u2014 config reference, architecture table, quick-start provider table, embedded defaults, and CLI help text updated.\\\\n\\\\n## Reviewer decisions\\\\n\\\\n- Provider name is `custom` (short in doctor output / session metadata); the `custom.base_url` key carries the meaning. Alternative names were considered and rejected as verbose.\\\\n- Auth is env-var-only (no `api_key` plaintext config key), consistent with all other providers.\\\"\\n}\"}"}
+{"type":"turn_start"}
+{"type":"turn_end","model":"glm-5-turbo","elapsed_ms":3680,"usage":{"input_tokens":14784,"output_tokens":46,"cached_tokens":13568,"totalTokens":14830}}
+{"type":"tool_use","name":"bash","arguments":"{\"command\":\"cd ~/src/neo && python3 -c \\\"import json; json.load(open('.orc/rev-000/pr-text.json'))\\\" && echo 'valid JSON'\"}"}
+{"type":"turn_start"}
+{"type":"turn_end","model":"glm-5-turbo","elapsed_ms":2392,"usage":{"input_tokens":14834,"output_tokens":20,"cached_tokens":14720,"totalTokens":14854}}
+{"type":"result","text":"Done. Wrote the PR narrative to `.orc/rev-000/pr-text.json`.\n"}

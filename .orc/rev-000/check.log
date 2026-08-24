@@ -1,0 +1,4 @@
+$ git diff --check f180e3dc5773..f180e3dc5773
+(clean)
+
+No configured checks; structural checks only.
